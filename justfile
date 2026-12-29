@@ -27,3 +27,7 @@ test:
 
 # Run all checks
 check: test
+
+# Run the checks GitHub runs, with the installed dependencies
+verify: test
+    npm run build
