@@ -41,6 +41,16 @@ test('the shipped toolbar inserts literal codes and previews configured outputs 
         assert.equal(insert.text, 'Sonderzeichen');
         assert.equal(visibility.name, 'entityvisibility');
         assert.equal(visibility.text, 'Umschalten');
+        // Bard field settings render the registered HTML without mounting the toolbar components.
+        const settingsIcon = document.createElement('div');
+        settingsIcon.innerHTML = insert.html;
+        assert.equal(settingsIcon.textContent, '&');
+        settingsIcon.innerHTML = visibility.html;
+        assert.ok(settingsIcon.querySelector('svg path[d]'), 'field settings should show the eye');
+        const { icon } = components.get(visibility.component).computed;
+        assert.equal(visibility.html, icon.call({ visible: true }));
+        assert.notEqual(visibility.html, icon.call({ visible: false }));
+
         const button = components.get(insert.component);
         assert.deepEqual(button.computed.entities(), config.safeEntities);
         for (const code of Object.keys(config.safeEntities)) button.methods.insert.call({ editor }, code);

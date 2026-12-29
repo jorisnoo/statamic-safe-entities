@@ -1,6 +1,7 @@
 import EntityButton from './components/EntityButton.vue';
 import EntityVisibilityButton from './components/EntityVisibilityButton.vue';
 import { createEntityVisibilityExtension } from './extensions/EntityVisibility.js';
+import { eyeOpen } from './icons.js';
 
 Statamic.booting(() => {
     Statamic.$components.register('safe-entities-button', EntityButton);
@@ -19,7 +20,7 @@ Statamic.booting(() => {
                 name: 'entityvisibility',
                 text: labels.toggle,
                 component: 'entity-visibility-button',
-                html: '',
+                html: eyeOpen,
             }),
         ];
     });
