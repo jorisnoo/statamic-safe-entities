@@ -101,6 +101,8 @@ SafeEntities::render($value, ['&shy;', '&nbsp;']);
 
 ## Testing
 
+Use Node.js 26 for the editor tests and asset build.
+
 ```bash
 composer install
 vendor/bin/phpunit
