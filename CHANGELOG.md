@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.4.0] - 2026-12-29
+
+### Breaking
+
+- Requires PHP 8.4 or later. Sites on PHP 8.2 or 8.3 should upgrade PHP before updating the addon.
+
+### Fixed
+
+- The button that shows or hides special characters now has its eye icon in the Bard field settings, where it used to be an empty gap.
+
 ## [0.3.0] - 2026-11-19
 
 ### Breaking
